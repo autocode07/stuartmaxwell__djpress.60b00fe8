@@ -11,7 +11,7 @@ SettingValueType = str | int | bool | list | dict | None
 class DJPressSettings:
     """Class to manage DJPress settings."""
 
-    def __getattr__(self, key: str) -> SettingValueType:
+    def __getattr__(self, key: str) ->SettingValueType:
         """Retrieve the setting in order of precedence.
 
         1. From Django settings (if exists)
@@ -27,22 +27,8 @@ class DJPressSettings:
             AttributeError: If the setting is not defined
             TypeError: If the setting is defined but has the wrong type
         """
-        # Check if the setting is overridden in Django settings.py
-        # If so, validate the type and return the value
-        if hasattr(django_settings, "DJPRESS_SETTINGS") and key in django_settings.DJPRESS_SETTINGS:
-            value = django_settings.DJPRESS_SETTINGS[key]
-            expected_type = DJPRESS_SETTINGS[key][1]
-            if not isinstance(value, expected_type):
-                msg = f"Expected {expected_type.__name__} for {key}, got {type(value).__name__}"
-                raise TypeError(msg)
-            return value
-
-        # If no override, fall back to the default in app_settings.py
-        if key in DJPRESS_SETTINGS:
-            return DJPRESS_SETTINGS[key][0]
-
-        msg = f"Setting {key} is not defined."
-        raise AttributeError(msg)
+        """TODO: Implement this function"""
+        pass
 
 
 # Singleton instance to use across the application
